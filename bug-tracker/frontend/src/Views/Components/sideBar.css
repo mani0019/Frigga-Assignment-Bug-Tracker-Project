@@ -1,0 +1,14 @@
+.side-link,
+.side-link:focus,
+.side-link:hover,
+.side-link:visited,
+.side-link:link,
+.side-link:active {
+  font-size: large;
+  text-decoration: none;
+  color: white;
+}
+
+.side-link:hover {
+  color : rgba(242, 187, 5);
+}
