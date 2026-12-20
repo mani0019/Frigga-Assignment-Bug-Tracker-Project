@@ -1,13 +1,19 @@
 import mongoose from 'mongoose'
 
+const ROLES = ['admin', 'developer']
+
 const userSchema = mongoose.Schema({
     userName : {
         type: String,
-        required : true
+        required : true,
+        trim: true
     },
     email : {
         type: String,
-        required: true
+        required: true,
+        unique: true,
+        lowercase: true,
+        trim: true
     },
     password : {
         type: String,
@@ -15,11 +21,15 @@ const userSchema = mongoose.Schema({
     },
     role : {
         type: String,
-        required: true
+        required: true,
+        enum: ROLES
     },
     id: {
         type: String,
     }
 })
 
-export default mongoose.model('User', userSchema)
+const User = mongoose.model('User', userSchema)
+User.ROLES = ROLES
+
+export default User

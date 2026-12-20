@@ -63,7 +63,7 @@ export default function AuthForm() {
     } catch (err) {
       const { status, message } = err ?? {};
       if (Signup.state) {
-        if (status === 401) {
+        if (status === 409) {
           // user already exists
           setEmailError({ error: true, message });
         } else {

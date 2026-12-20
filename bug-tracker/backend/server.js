@@ -1,25 +1,17 @@
-import express from 'express'
-import cors from 'cors'
-import mongoose from 'mongoose'
 import dotenv from 'dotenv'
+dotenv.config() // must load before anything reads process.env
 
-import bugRoutes from './Routes/bugRoutes.js'
-import userRoutes from './Routes/userRoutes.js'
-
-const app = express()
-
-dotenv.config()
-
-app.use(express.json({ extended : true }))
-app.use(express.urlencoded({ extended : true }))
-app.use(cors())
-
-app.use('/bugs', bugRoutes)
-app.use('/user', userRoutes)
+import mongoose from 'mongoose'
+import app from './app.js'
 
 const PORT = process.env.PORT || 3350
 
-mongoose.connect(process.env.DB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+if (!process.env.DB_URI || !process.env.SECRET_KEY) {
+    console.error('Missing DB_URI or SECRET_KEY. Copy .env.example to .env and fill it in.')
+    process.exit(1)
+}
+
+mongoose.connect(process.env.DB_URI)
     .then(() => {
         console.log('MongoDB connected')
         app.listen(PORT, () => console.log(`Server running on port : ${PORT}`))

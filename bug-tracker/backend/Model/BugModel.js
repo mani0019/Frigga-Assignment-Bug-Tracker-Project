@@ -1,14 +1,16 @@
 import mongoose from 'mongoose'
 
+const PRIORITIES = ['1', '2', '3'] // 1 = High, 2 = Moderate, 3 = Low
+
 const BugSchema = mongoose.Schema({
-    title : String,
+    title : { type : String, required : true, trim : true, maxlength : 200 },
     version : String,
-    priority : String,
-    steps : String,
-    details : String,
-    creator : String,
-    name : String,
-    assigned : String,
+    priority : { type : String, required : true, enum : PRIORITIES },
+    steps : { type : String, required : true },
+    details : { type : String, required : true },
+    creator : String,   // user id of the admin who reported the bug
+    name : String,      // userName of the creator (used by the UI)
+    assigned : String,  // userName of the assigned developer
     devResponse : String,
     isResolved : {
         type : Boolean,
@@ -16,7 +18,7 @@ const BugSchema = mongoose.Schema({
     },
     createdOn : {
         type : Date,
-        default : new Date(),
+        default : Date.now,
     }
 })
 
