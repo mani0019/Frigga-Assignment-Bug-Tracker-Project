@@ -29,13 +29,13 @@ Small teams often track bugs in chats and spreadsheets, so ownership and status 
 
 <table>
   <tr>
-    <td align="center"><b>Login</b><br><img src="bug-tacker/docs/LogIn.png" width="300"></td>
-    <td align="center"><b>Sign up</b><br><img src="docs/SignUp.png" width="300"></td>
-    <td align="center"><b>Dashboard</b><br><img src="docs/Dashboard.png" width="300"></td>
+    <td align="center"><b>Login</b><br><img src="bug-tracker/docs/LogIn.png" width="300"></td>
+    <td align="center"><b>Sign up</b><br><img src="bug-tracker/docs/SignUp.png" width="300"></td>
+    <td align="center"><b>Dashboard</b><br><img src="bug-tracker/docs/Dashboard.png" width="300"></td>
   </tr>
   <tr>
-    <td align="center"><b>View bugs</b><br><img src="docs/Viewbugs.png" width="300"></td>
-    <td align="center"><b>Report a bug</b><br><img src="docs/BuginputForm.png" width="300"></td>
+    <td align="center"><b>View bugs</b><br><img src="bug-tracker/docs/Viewbugs.png" width="300"></td>
+    <td align="center"><b>Report a bug</b><br><img src="bug-tracker/docs/BuginputForm.png" width="300"></td>
     <td></td>
   </tr>
 </table>
